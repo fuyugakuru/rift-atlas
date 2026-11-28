@@ -1,3 +1,4 @@
+const buildSkillsReady=window.RiftBuildSkills?Promise.resolve():new Promise((resolve,reject)=>{const css=document.createElement('link');css.rel='stylesheet';css.href='build-skill-order.css?v=20261128';document.head.append(css);const script=document.createElement('script');script.src='build-skill-order.js?v=20261128';script.onload=resolve;script.onerror=reject;document.head.append(script);});
 // Shared tier-list navigation label.
 (()=>{document.querySelectorAll('a[href="meta.html"]').forEach(a=>{if(a.querySelector(".nav-icon")){for(const n of a.childNodes)if(n.nodeType===3)n.textContent=n.textContent.replace("Мета","Тир-лист");}else if(a.textContent.trim()==="Мета")a.textContent="Тир-лист";});})();
 // One shared menu entry keeps Runes immediately after Items on every page.
@@ -401,11 +402,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 // Конструктор пользователей загружается только на страницах чемпионов.
 function loadPlayerBuilds(){
+ if(!window.RiftBuildSkills){buildSkillsReady.then(loadPlayerBuilds);return;}
  const isProfile=!!document.querySelector('#account-member');
  if(!document.querySelector('.champion-builds')&&!isProfile)return;
  const css=document.createElement('link');css.rel='stylesheet';css.href='player-builds.css';document.head.append(css);
  const catalog=document.createElement('script');catalog.src='player-build-catalog.js';catalog.async=false;
- const editor=document.createElement('script');editor.src=isProfile?'profile-builds.js?v=20261126-staff-notes':'player-builds.js?v=20261127-rune-trees';editor.async=false;
+ const editor=document.createElement('script');editor.src=isProfile?'profile-builds.js?v=20261128-skills':'player-builds.js?v=20261128-skills';editor.async=false;
  if(!isProfile){const runeStyle=document.createElement('link');runeStyle.rel='stylesheet';runeStyle.href='rune-picker.css?v=20261127';document.head.append(runeStyle);for(const src of ['runes-data.js?v=20261127','rune-picker.js?v=20261127']){const runeScript=document.createElement('script');runeScript.src=src;runeScript.async=false;document.body.append(runeScript);}}
  document.body.append(catalog,editor);
  if(!isProfile){const officialStyle=document.createElement('link');officialStyle.rel='stylesheet';officialStyle.href='official-builds.css?v=20261127';document.head.append(officialStyle);const official=document.createElement('script');official.src='official-builds.js?v=20261127-rune-trees';official.async=false;document.body.append(official);}
@@ -447,8 +449,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 // Saved community builds: account-owned bookmarks, separate from authored builds.
 function loadSavedBuilds(){
+ if(!window.RiftBuildSkills){buildSkillsReady.then(loadSavedBuilds);return;}
  const css=document.createElement('link');css.rel='stylesheet';css.href='saved-builds.css';document.head.append(css);
- const script=document.createElement('script');script.src='saved-builds.js?v=20261126-staff-notes';document.body.append(script);
+ const script=document.createElement('script');script.src='saved-builds.js?v=20261128-skills';document.body.append(script);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadSavedBuilds,{once:true});else loadSavedBuilds();
 

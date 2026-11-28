@@ -406,6 +406,7 @@
           loadout.append(row);
         }
       card.append(loadout, detail);
+      window.RiftBuildSkills.append(card,build);
       const save=el('button','pb-button pb-save-build','☆ Сохранить сборку');save.dataset.saveBuild=JSON.stringify({profile:id,champion:build.champion_id,lane:build.lane,patch:build.patch});card.append(save);
       return card;
     }

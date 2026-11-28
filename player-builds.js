@@ -57,19 +57,24 @@
   editor.prepend(buildText);
   const buildTitleInput=buildText.querySelector('input'),buildDescriptionInput=buildText.querySelector('textarea');
   for(const field of [buildTitleInput,buildDescriptionInput])field.addEventListener('input',()=>{dirty=true;});
-  function restoreBuildText(build){buildTitleInput.value=build?.title||'';buildDescriptionInput.value=build?.description||'';}
+  function restoreBuildText(build){skillOrder=build?.skill_order?[...build.skill_order]:[];skillEditor.set(skillOrder);buildTitleInput.value=build?.title||'';buildDescriptionInput.value=build?.description||'';}
   for (const lane of champion.lanes) {
     const o = el("option", "", laneNames[lane] || lane);
     o.value = lane;
     laneSelect.append(o);
   }
   section.querySelector(".pb-toolbar > span").textContent = "Патч " + patch;
+  const skillEditor=window.RiftBuildSkills.grid(id,[],value=>{skillOrder=value;dirty=true;});
+  const skillHeading=el('h3','','Прокачка навыков · необязательно');
+  const skillHint=el('p','pb-caption','Выбери навык в каждом столбце: от 1-го до 15-го уровня.');
+  actions.before(skillHeading,skillHint,skillEditor.element);
   const requestedLane = new URLSearchParams(location.search).get("buildLane");
   if (champion.lanes.includes(requestedLane)) laneSelect.value = requestedLane;
   let lane = laneSelect.value,
     items = Array(6).fill(null),
     runes = Array(5).fill(null),
     spells = Array(2).fill(null),
+    skillOrder = [],
     saved = null,
     busy = false,
     generation = 0,
@@ -324,6 +329,7 @@
     if (saved) {
       const box = el("div", "pb-summary");
       box.append(el("strong", "", saved.title || "Моя сборка"));
+      window.RiftBuildSkills.append(box,saved,id);
       if(saved.description)box.append(el("p","pb-build-description",saved.description));
       const row = el("div", "pb-selected");
       for (const key of saved.items) {
@@ -389,7 +395,7 @@
       const { data, error } = await timeout(
         client
           .from("player_builds")
-          .select("items,runes,spells,title,description,updated_at")
+          .select("items,runes,spells,skill_order,title,description,updated_at")
           .eq("user_id", uid)
           .eq("champion_id", id)
           .eq("lane", lane)
@@ -577,6 +583,7 @@
       notify("Выбери шесть разных предметов.", true);
       return;
     }
+    if(!window.RiftBuildSkills.valid(skillOrder,id)){notify("Заполни все 15 уровней или нажми «Без прокачки».",true);return;}
     const buildTitle=buildTitleInput.value.trim(),buildDescription=buildDescriptionInput.value.trim();
     if([...buildTitle].length>60){notify('Название — до 60 символов.',true);return;}
     const selectedSpells = spells.filter(Boolean);
@@ -610,6 +617,7 @@
         champion_id: id,
         lane,
         patch,
+        skill_order: [...skillOrder],
         items: [...items],
         runes: [...selectedRunes],
         spells: [...selectedSpells],
@@ -679,6 +687,7 @@
       items = Array(6).fill(null);
       runes = Array(5).fill(null);
       spells = Array(2).fill(null);
+      restoreBuildText(null);
       notify("Сборка удалена.");
       await loadStats(true);
     } catch {

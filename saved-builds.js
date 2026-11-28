@@ -171,6 +171,7 @@
       article.append(d);
     }
     window.RiftStaffNotes?.append(article,build.staff_note);
+    window.RiftBuildSkills.append(article,build);
     const detail = el("p", "pb-community-detail");
     detail.hidden = true;
     for (const [cls, keys, labelText] of [

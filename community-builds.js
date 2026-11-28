@@ -158,6 +158,7 @@
         else spells.append(el("span", "pb-caption", "Заклинания пока не указаны"));
         loadout.append(spells);
         card.append(loadout, detail);
+        window.RiftBuildSkills.append(card,build,id);
         if(build.profile_id){const save=el('button','pb-button pb-save-build','☆ Сохранить сборку');save.dataset.saveBuild=JSON.stringify({profile:build.profile_id,champion:id,lane,patch});card.append(save);}
         list.append(card);
         offset++;

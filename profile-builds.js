@@ -89,6 +89,7 @@
     if(build.description){const explanation=el('details','pb-build-explanation');explanation.append(el('summary','','Как играть'),el('p','pb-build-description',build.description));article.append(explanation);}
     article.append(items);
     if (runes.children.length) article.append(runes);
+    window.RiftBuildSkills.append(article,build);
     article.append(updated, link);
     article.dataset.buildFeedback=JSON.stringify({profile:null,champion:build.champion_id,lane:build.lane,patch:build.patch});
     return article;
@@ -119,7 +120,7 @@
       const result = await Promise.race([
         account.client
           .from("player_builds")
-          .select("moderation_id,champion_id,lane,patch,items,runes,spells,title,description,updated_at", { count: "exact" })
+          .select("moderation_id,champion_id,lane,patch,items,runes,spells,skill_order,title,description,updated_at", { count: "exact" })
           .eq("user_id", next)
           .order("updated_at", { ascending: false })
           .order("champion_id")
