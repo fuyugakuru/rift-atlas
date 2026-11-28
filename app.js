@@ -466,3 +466,28 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 
+
+// Riot fan-project attribution, shared by every page footer.
+(() => {
+  function showRiotAttribution() {
+    const footer = document.querySelector('footer');
+    if (!footer || footer.querySelector('.riot-project-notice')) return;
+    const notice = document.createElement('p');
+    notice.className = 'riot-project-notice';
+    notice.style.cssText = 'flex-basis:100%;max-width:95ch;margin:8px 0;font-size:12px;line-height:1.6;text-align:left';
+    notice.append(document.createTextNode('Rift Atlas создан в соответствии с политикой Riot Games «'));
+    const policy = document.createElement('a');
+    policy.href = 'https://www.riotgames.com/en/legal';
+    policy.textContent = 'Legal Jibber Jabber';
+    policy.rel = 'noopener noreferrer';
+    policy.target = '_blank';
+    notice.append(policy, document.createTextNode('» с использованием ресурсов, принадлежащих Riot Games. Riot Games не поддерживает и не спонсирует этот проект.'));
+    const old = [...footer.querySelectorAll('p, span')].find(node => node.textContent.includes('Неофициальный фан-проект.'));
+    if (old) {
+      if (old.textContent.includes('товарные знаки Riot Games')) notice.append(document.createTextNode(' League of Legends и Wild Rift — товарные знаки Riot Games.'));
+      old.replaceWith(notice);
+    } else footer.append(notice);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showRiotAttribution, {once:true});
+  else showRiotAttribution();
+})();
