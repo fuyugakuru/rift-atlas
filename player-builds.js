@@ -638,6 +638,7 @@
       );
       if (error) throw error;
       if (turn !== generation) return;
+      window.RiftAnalytics?.track(saved ? 'build_updated' : 'build_created', {champion:id,lane,patch});
       saved = payload;
       dirty = false;
       editing = false;

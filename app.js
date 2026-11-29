@@ -24,7 +24,6 @@ if (document.querySelector('.character-profile')) {
   document.head.appendChild(trendScript);
 }
 
-window.dataLayer = window.dataLayer || [];
 
 // Shared animated cover, without rewriting the individual champion pages.
 if(document.querySelector('.character-profile .character-photo')){
@@ -32,19 +31,45 @@ if(document.querySelector('.character-profile .character-photo')){
  const manifest=document.createElement('script');manifest.src='champion-motion-data.js?v=20261128';manifest.onload=()=>{const script=document.createElement('script');script.src='champion-motion.js?v=20261128-immersive-all';document.head.append(script);};document.head.append(manifest);
 }
 
-window.gtag = function() {
-  window.dataLayer.push(arguments);
-};
+// Analytics is sent only from the public site, never from local previews.
+(() => {
+  const measurementId = 'G-QNZ4VFYFE7';
+  const publicSite = location.protocol === 'https:' && location.hostname === 'fuyugakuru.github.io';
+  const events = new Set(['build_created','build_updated','build_bookmarked','build_unbookmarked','community_builds_open','saved_build_open']);
+  window.RiftAnalytics = { track(name, details = {}) {
+    if (!publicSite || !events.has(name)) return;
+    const params = {};
+    if (typeof details.champion === 'string' && /^[a-z0-9-]{1,40}$/.test(details.champion)) params.champion = details.champion;
+    if (['baron','jungle','mid','dragon','support'].includes(details.lane)) params.lane = details.lane;
+    if (typeof details.patch === 'string' && /^[0-9]{1,2}\.[0-9]{1,2}[a-z]?$/.test(details.patch)) params.patch = details.patch;
+    try { window.gtag('event', name, params); } catch { /* Analytics must never interrupt saving a build. */ }
+  }};
 
-window.gtag('js', new Date());
-window.gtag('config', 'G-QNZ4VFYFE7');
-
-const analyticsScript = document.createElement('script');
-analyticsScript.async = true;
-analyticsScript.src =
-  'https://www.googletagmanager.com/gtag/js?id=G-QNZ4VFYFE7';
-
-document.head.appendChild(analyticsScript);
+  window['ga-disable-' + measurementId] = !publicSite;
+  if (!publicSite) {
+    window.gtag = function() {};
+    return;
+  }
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function() { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', measurementId);
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+  document.head.appendChild(script);
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href]');
+    if (!link) return;
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin) return;
+    if (url.pathname.endsWith('/community-builds.html')) {
+      window.RiftAnalytics.track('community_builds_open', {champion:url.searchParams.get('champion'),lane:url.searchParams.get('lane'),patch:url.searchParams.get('patch')});
+    } else if (link.closest('.saved-builds') && url.pathname.endsWith('.html')) {
+      window.RiftAnalytics.track('saved_build_open', {champion:url.pathname.split('/').pop().replace(/\.html$/, ''),lane:url.searchParams.get('buildLane'),patch:url.searchParams.get('buildPatch')});
+    }
+  });
+})();
 
 /* Конец подключения Google Analytics */
 
@@ -407,7 +432,7 @@ function loadPlayerBuilds(){
  if(!document.querySelector('.champion-builds')&&!isProfile)return;
  const css=document.createElement('link');css.rel='stylesheet';css.href='player-builds.css';document.head.append(css);
  const catalog=document.createElement('script');catalog.src='player-build-catalog.js';catalog.async=false;
- const editor=document.createElement('script');editor.src=isProfile?'profile-builds.js?v=20261128-skills':'player-builds.js?v=20261128-skills';editor.async=false;
+ const editor=document.createElement('script');editor.src=isProfile?'profile-builds.js?v=20261128-skills':'player-builds.js?v=20261129-retention';editor.async=false;
  if(!isProfile){const runeStyle=document.createElement('link');runeStyle.rel='stylesheet';runeStyle.href='rune-picker.css?v=20261127';document.head.append(runeStyle);for(const src of ['runes-data.js?v=20261127','rune-picker.js?v=20261127']){const runeScript=document.createElement('script');runeScript.src=src;runeScript.async=false;document.body.append(runeScript);}}
  document.body.append(catalog,editor);
  if(!isProfile){const officialStyle=document.createElement('link');officialStyle.rel='stylesheet';officialStyle.href='official-builds.css?v=20261127';document.head.append(officialStyle);const official=document.createElement('script');official.src='official-builds.js?v=20261127-rune-trees';official.async=false;document.body.append(official);}
@@ -451,7 +476,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 function loadSavedBuilds(){
  if(!window.RiftBuildSkills){buildSkillsReady.then(loadSavedBuilds);return;}
  const css=document.createElement('link');css.rel='stylesheet';css.href='saved-builds.css';document.head.append(css);
- const script=document.createElement('script');script.src='saved-builds.js?v=20261128-skills';document.body.append(script);
+ const script=document.createElement('script');script.src='saved-builds.js?v=20261129-retention';document.body.append(script);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadSavedBuilds,{once:true});else loadSavedBuilds();
 
@@ -471,7 +496,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (() => {
   function showRiotAttribution() {
     const footer = document.querySelector('footer');
-    if (!footer || footer.querySelector('.riot-project-notice')) return;
+    if (!footer) return;
+    if (!footer.querySelector('a[href="privacy.html"]')) {
+      const privacy = document.createElement('a');
+      privacy.href = 'privacy.html';
+      privacy.textContent = 'Конфиденциальность';
+      footer.append(privacy);
+    }
+    if (footer.querySelector('.riot-project-notice')) return;
     const notice = document.createElement('p');
     notice.className = 'riot-project-notice';
     notice.style.cssText = 'flex-basis:100%;max-width:95ch;margin:8px 0;font-size:12px;line-height:1.6;text-align:left';

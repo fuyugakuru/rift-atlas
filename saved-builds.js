@@ -81,6 +81,7 @@
         });
         if (turn !== epoch) return;
         sync(build, value);
+        window.RiftAnalytics?.track(value ? 'build_bookmarked' : 'build_unbookmarked', {champion:build.champion,lane:build.lane,patch:build.patch});
         note.textContent = value
           ? "Добавлено в профиль."
           : "Убрано из сохранённых.";
@@ -224,6 +225,7 @@
           p_saved: false,
         });
         if (turn === epoch) {
+          window.RiftAnalytics?.track('build_unbookmarked', {champion:build.champion_id,lane:build.lane,patch:build.patch});
           sync(
             {
               profile: build.profile_id,
