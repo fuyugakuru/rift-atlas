@@ -1,6 +1,12 @@
 // Offline RU/EN presentation layer. Source data, numeric stats and user submissions stay intact.
 (() => {
   'use strict';
+  // The site supplies its own languages. Do not let automatic browser translation
+  // rewrite labels and game names a second time after the selected language loads.
+  document.documentElement.classList.add('notranslate');
+  if (!document.querySelector('meta[name="google"][content="notranslate"]')) {
+    const meta = document.createElement('meta'); meta.name = 'google'; meta.content = 'notranslate'; document.head.append(meta);
+  }
   const base = new URL('.', document.currentScript.src);
   const key = 'rift-language';
   const normalize = value => String(value).replace(/\s+/g, ' ').trim();
