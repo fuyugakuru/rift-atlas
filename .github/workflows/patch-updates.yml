@@ -26,6 +26,9 @@ jobs:
           node tools/update-patches.cjs
           node tools/update-balance.cjs
           node tools/build-balance-catalog.cjs
+          if ! git diff --quiet -- current-patch.json balance-candidates.js balance-catalog.js patch-entities.js; then
+            python3 tools/build-translations.py --translate --install
+          fi
       - name: Save new official publications
         id: changes
         shell: bash
@@ -33,6 +36,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add current-patch.json balance-candidates.js balance-catalog.js patch-entities.js
+          git add locales '*.html'
           if ! git diff --cached --quiet; then
             echo 'changed=true' >> "$GITHUB_OUTPUT"
             git commit -m 'Update official Wild Rift patch feed'
@@ -49,6 +53,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/website"
           cp -- *.html *.css *.js *.svg sitemap.xml champion-stats.json champion-stats-history.json "$RUNNER_TEMP/website/"
           cp -R assets "$RUNNER_TEMP/website/assets"
+          cp -R locales "$RUNNER_TEMP/website/locales"
           if [ -f current-patch.json ]; then cp -- current-patch.json "$RUNNER_TEMP/website/"; fi
           public_version=$(git rev-parse --short HEAD)
           sed -i -E "s/src=\"app.js([?][^\"]*)?\"/src=\"app.js?v=$public_version\"/g" "$RUNNER_TEMP/website/"*.html
