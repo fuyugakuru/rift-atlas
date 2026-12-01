@@ -232,7 +232,7 @@ if (document.querySelector("#item-search")) {
       const boots = ['Ботинки', 'Улучшения ботинок'].includes(card.dataset.kind) || card.id === 'boots-of-speed';
       const kindMatches = itemKind === 'all' || (itemKind === 'Ботинки' ? boots : card.dataset.kind === itemKind);
       const shopMatches = itemShop === 'all' || card.dataset.shop.split(' ').includes(itemShop);
-      card.hidden = !(normalize(card.dataset.name).includes(query) && kindMatches && shopMatches);
+      card.hidden = !(normalize(card.dataset.name+' '+(window.RiftI18n?.t(card.dataset.name)||'')+' '+card.id.replaceAll('-',' ')).includes(query) && kindMatches && shopMatches);
       if (!card.hidden) count++;
     });
     const sorted = [...cards].sort((a, b) => itemShop === 'all'
@@ -450,7 +450,7 @@ document.querySelectorAll('.matchup-dialog').forEach(dialog=>{
 });
 
 // Общие цвета в статических и динамических описаниях.
-(()=>{const script=document.createElement("script");script.src="stat-colors.js";script.defer=true;document.head.append(script);})();
+(()=>{const script=document.createElement("script");script.src="stat-colors.js?v=20261130-i18n";script.defer=true;document.head.append(script);})();
 
 // Shared patch label: release date, not a claim that all guide data was checked.
 (() => {

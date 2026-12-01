@@ -175,7 +175,7 @@
       });return;
     }
     for (const a of catalog.assets) {
-      if (a.type !== type || !a.name.toLocaleLowerCase("ru").includes(needle)) continue;
+      if (a.type !== type || !(a.name+" "+a.id+" "+(window.RiftI18n?.t(a.name)||" ")).toLocaleLowerCase("ru").includes(needle)) continue;
       if (type === "rune" && a.keystone !== (index === 0)) continue;
       if (type === "rune" && index > 0) {
         const tree = assets.get(runes[1])?.tree;
@@ -665,7 +665,7 @@
     const uid = account.user?.id,
       turn = generation;
     if (!uid) return;
-    if (!confirm("Удалить твою сборку для этой линии и патча?")) return;
+    if (!confirm(window.RiftI18n?.t("Удалить твою сборку для этой линии и патча?") || "Удалить твою сборку для этой линии и патча?")) return;
     busy = true;
     laneSelect.disabled = true;
     renderMine();
@@ -700,7 +700,7 @@
     }
   }
   laneSelect.addEventListener("change", () => {
-    if (dirty && !confirm("Перейти на другую линию без сохранения изменений?")) {
+    if (dirty && !confirm(window.RiftI18n?.t("Перейти на другую линию без сохранения изменений?") || "Перейти на другую линию без сохранения изменений?")) {
       laneSelect.value = lane;
       return;
     }

@@ -33,6 +33,7 @@ function resource(id){if(['akali','kennen','zed','lee-sin','shen','ambessa'].inc
 function parameters(value,id){const[type,label]=resource(id);return '<div class="ability-parameters">'+(value.cooldown?'<span><small>Перезарядка</small><b>'+esc(value.cooldown.replace(/\s+/g,' '))+' с</b></span>':'')+(value.cost?'<span><small>Стоимость '+icon(type)+'<span class="resource-label stat-'+type+'">'+label+'</span></small><b>'+esc(value.cost.replace(/\s+/g,' '))+'</b></span>':'')+'</div>';}
 
 
+window.RiftStatFormat={numericText,plain};
 const selector='.ability-description,.pb-community-detail,.pb-dialog-detail,.item-description,.item-stats,.item-effects,[data-stat-description]';
 const previous=new WeakMap();
 function plain(node){if(node.nodeType===3)return node.nodeValue;if(node.nodeType!==1)return '';if(node.tagName==='SVG')return '';if(node.tagName==='BR')return '\n';let value=Array.from(node.childNodes,plain).join('');return /^(P|DIV|LI)$/.test(node.tagName)?value+'\n':value;}
@@ -41,4 +42,5 @@ function scan(root){if(root.nodeType!==1)return;if(root.matches(selector))format
 scan(document.body);
 const pending=new Set();let scheduled=false;
 new MutationObserver(records=>{for(const record of records){const parent=record.target.nodeType===1?record.target:record.target.parentElement;if(parent)pending.add(parent);}if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;const nodes=[...pending];pending.clear();nodes.forEach(scan);});}}).observe(document.body,{subtree:true,childList:true,characterData:true});
+window.dispatchEvent(new Event('rift-stat-format-ready'));
 })();

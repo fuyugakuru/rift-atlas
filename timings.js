@@ -151,6 +151,7 @@
       const b = document.createElement("button");
       b.className = "chip";
       b.textContent = answer;
+      b.dataset.answer = answer;
       b.addEventListener("click", () => {
         if (answered) return;
         answered = true;
@@ -158,7 +159,7 @@
         if (correct) score++;
         options.querySelectorAll("button").forEach((x) => {
           x.disabled = true;
-          if (x.textContent === q.answer) x.classList.add("correct");
+          if (x.dataset.answer === q.answer) x.classList.add("correct");
         });
         if (!correct) b.classList.add("incorrect");
         feedback.textContent =

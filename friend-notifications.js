@@ -372,7 +372,7 @@
     }
   });
   more.addEventListener("click", () => {
-    const retry = more.textContent === "Повторить";
+    const retry = (window.RiftI18n?.sourceText(more) || more.textContent) === "Повторить";
     more.textContent = "Показать ещё";
     load(!retry);
   });
