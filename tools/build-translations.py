@@ -217,9 +217,9 @@ cachePath.write_text(json.dumps(cache,ensure_ascii=False,separators=(',',':')),e
 if '--install' in sys.argv:
  for p in ROOT.glob('*.html'):
   s=p.read_text(encoding='utf-8-sig')
-  s=s.replace('i18n.js?v=1','i18n.js?v=2').replace('i18n.css?v=1','i18n.css?v=2')
+  s=re.sub(r'i18n\.js\?v=\d+','i18n.js?v=3',s).replace('i18n.css?v=1','i18n.css?v=2')
   s=re.sub(r'src="app\.js(?:\?[^" ]*)?"','src="app.js?v=20261130-languages"',s)
   if 'src="i18n.js' not in s:
-   s=s.replace('<head>','<head>\n    <link rel="stylesheet" href="i18n.css?v=2">\n    <script src="i18n.js?v=2" defer></script>',1)
+   s=s.replace('<head>','<head>\n    <link rel="stylesheet" href="i18n.css?v=2">\n    <script src="i18n.js?v=3" defer></script>',1)
   p.write_text(s,encoding='utf-8')
  print('Installed language switcher on all HTML pages',flush=True)
