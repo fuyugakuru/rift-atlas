@@ -34,3 +34,5 @@ body{background:linear-gradient(115deg,#10121ce8,#291b3bd9),url('assets/overview
 
 /* Use the final main-site navigation theme, including its active stripe. */
 .rail nav{gap:4px}.rail nav a{border-radius:10px;font-weight:600;padding:11px 14px;transition:background .18s,color .18s,transform .18s}.rail nav a:hover{background:#181c29;color:#fff;transform:translateX(2px)}.rail nav a.active,.rail nav a[aria-current]{background:linear-gradient(90deg,#2a2146,#1e1a31);border-color:#4a3b70;color:#e0d3ff;box-shadow:inset 3px 0 0 var(--violet)}
+
+.staff-badge{color:#8ce3bc!important}.tavern-reports{display:grid;gap:14px;max-height:65vh;overflow:auto}.tavern-reports img{max-width:100%;max-height:220px}.tavern-reports .secondary{margin:6px}.chat-layout .empty{padding:18px;color:#a9aec1}.conversation .primary{align-self:center;padding:10px 22px;border:1px solid #8c70ba;border-radius:8px}
