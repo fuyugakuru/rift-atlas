@@ -1,0 +1,92 @@
+[
+  {
+    "id": "rift",
+    "name": "Уайлд Рифт",
+    "src": "assets/overview/home-background.webp",
+    "thumb": "assets/chat-backgrounds/rift-thumb.webp"
+  },
+  {
+    "id": "ahri",
+    "name": "Ари",
+    "src": "assets/champions/ahri-hero.jpg",
+    "thumb": "assets/chat-backgrounds/ahri-thumb.webp"
+  },
+  {
+    "id": "akali",
+    "name": "Акали",
+    "src": "assets/champions/akali-hero.jpg",
+    "thumb": "assets/chat-backgrounds/akali-thumb.webp"
+  },
+  {
+    "id": "yasuo",
+    "name": "Ясуо",
+    "src": "assets/champions/yasuo-hero.jpg",
+    "thumb": "assets/chat-backgrounds/yasuo-thumb.webp"
+  },
+  {
+    "id": "yone",
+    "name": "Ёнэ",
+    "src": "assets/champions/yone-hero.jpg",
+    "thumb": "assets/chat-backgrounds/yone-thumb.webp"
+  },
+  {
+    "id": "lux",
+    "name": "Люкс",
+    "src": "assets/champions/lux-hero.jpg",
+    "thumb": "assets/chat-backgrounds/lux-thumb.webp"
+  },
+  {
+    "id": "jinx",
+    "name": "Джинкс",
+    "src": "assets/champions/jinx-hero.jpg",
+    "thumb": "assets/chat-backgrounds/jinx-thumb.webp"
+  },
+  {
+    "id": "thresh",
+    "name": "Треш",
+    "src": "assets/champions/thresh-hero.jpg",
+    "thumb": "assets/chat-backgrounds/thresh-thumb.webp"
+  },
+  {
+    "id": "aurelion-sol",
+    "name": "Аурелион Сол",
+    "src": "assets/champions/aurelion-sol-hero.jpg",
+    "thumb": "assets/chat-backgrounds/aurelion-sol-thumb.webp"
+  },
+  {
+    "id": "ekko",
+    "name": "Экко",
+    "src": "assets/champions/ekko-hero.jpg",
+    "thumb": "assets/chat-backgrounds/ekko-thumb.webp"
+  },
+  {
+    "id": "irelia",
+    "name": "Ирелия",
+    "src": "assets/champions/irelia-hero.jpg",
+    "thumb": "assets/chat-backgrounds/irelia-thumb.webp"
+  },
+  {
+    "id": "riven",
+    "name": "Ривен",
+    "src": "assets/champions/riven-hero.jpg",
+    "thumb": "assets/chat-backgrounds/riven-thumb.webp"
+  },
+  {
+    "id": "sett",
+    "name": "Сетт",
+    "src": "assets/champions/sett-hero.jpg",
+    "thumb": "assets/chat-backgrounds/sett-thumb.webp"
+  },
+  {
+    "id": "senna",
+    "name": "Сенна",
+    "src": "assets/champions/senna-hero.jpg",
+    "thumb": "assets/chat-backgrounds/senna-thumb.webp"
+  },
+  {
+    "id": "morgana",
+    "name": "Моргана",
+    "src": "assets/champions/morgana-hero.jpg",
+    "thumb": "assets/chat-backgrounds/morgana-thumb.webp"
+  }
+]
