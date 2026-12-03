@@ -15,7 +15,7 @@
   const toggle=document.createElement('button');toggle.type='button';toggle.className='tavern-menu-toggle';toggle.textContent='☰';toggle.setAttribute('aria-label','Открыть меню');toggle.setAttribute('aria-controls',nav.id);toggle.setAttribute('aria-expanded','false');rail.prepend(toggle);
   const backdrop=document.createElement('button');backdrop.type='button';backdrop.className='tavern-nav-backdrop';backdrop.setAttribute('aria-label','Закрыть меню');document.body.append(backdrop);
   const dismiss=document.createElement('button');dismiss.type='button';dismiss.className='tavern-menu-close';dismiss.textContent='×';dismiss.setAttribute('aria-label','Закрыть меню');
-  const title=document.createElement('p');title.className='tavern-mobile-caption';title.textContent='НАВИГАЦИЯ';nav.prepend(dismiss,title);
+  const title=document.createElement('p');title.className='tavern-mobile-caption';title.textContent='НАВИГАЦИЯ';const drawerBrand=rail.querySelector('.brand').cloneNode(true);drawerBrand.classList.add('tavern-drawer-brand');nav.prepend(dismiss,drawerBrand,title);
   const setOpen=(open,restore=false)=>{rail.classList.toggle('rail-menu-open',open);document.body.classList.toggle('tavern-nav-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');if(open)dismiss.focus();else if(restore)toggle.focus()};
   toggle.onclick=()=>setOpen(!rail.classList.contains('rail-menu-open'));dismiss.onclick=()=>setOpen(false,true);backdrop.onclick=()=>setOpen(false,true);
   nav.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});
