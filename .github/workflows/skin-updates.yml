@@ -24,6 +24,9 @@ jobs:
       - name: Check official Riot publications
         run: |
           node tools/update-skins.cjs
+      - name: Refresh English labels when available
+        continue-on-error: true
+        run: |
           if ! git diff --quiet -- skin-candidates.js; then
             python3 tools/build-translations.py --translate --install
           fi
@@ -56,6 +59,8 @@ jobs:
           public_version=$(git rev-parse --short HEAD)
           sed -i -E "s/src=\"app.js([?][^\"]*)?\"/src=\"app.js?v=$public_version\"/g" "$RUNNER_TEMP/website/"*.html
           sed -i -E "s/src=\"account.js([?][^\"]*)?\"/src=\"account.js?v=$public_version\"/g" "$RUNNER_TEMP/website/"*.html
+          sed -i -E "s/skin-candidates.js([?][^\"]*)?/skin-candidates.js?v=$public_version/g" "$RUNNER_TEMP/website/"*.html
+          node tools/prepare-search.cjs "$RUNNER_TEMP/website"
           touch "$RUNNER_TEMP/website/.nojekyll"
       - uses: actions/upload-pages-artifact@v4
         if: steps.changes.outputs.changed == 'true'
