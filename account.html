@@ -14,14 +14,14 @@
     <title>Личный кабинет · Rift Atlas</title>
     <link rel="stylesheet" href="style.css" />
     <script src="data.js" defer></script>
-    <link rel="stylesheet" href="build-skill-order.css?v=20261128"><script src="build-skill-order.js?v=20261128" defer></script><script src="app.js?v=20261203-appearance" defer></script>
+    <link rel="stylesheet" href="build-skill-order.css?v=20261128"><script src="build-skill-order.js?v=20261128" defer></script><script src="app.js?v=20261204-settings2" defer></script>
     <script src="assets/vendor/supabase.js" defer></script>
     <script src="profile-avatar.js" defer></script>
     <link rel="stylesheet" href="profile-loading.css?v=20261116" />
     <script src="profile-motion.js?v=20261116" defer></script>
-    <link rel="stylesheet" href="account-experience.css?v=20261128-google-only"><script src="auth-code.js?v=20261128" defer></script><script src="account.js?v=20261128-code" defer></script><script src="account-comfort.js?v=20261128" defer></script><script src="social-login.js?v=20261128-google-only" defer></script><link rel="stylesheet" href="player-builds.css?v=20261126-visibility"/><script src="community-avatars.js" defer></script><script src="social.js?v=20261128-skills" defer></script>
+    <link rel="stylesheet" href="account-experience.css?v=20261204-settings2"><script src="auth-code.js?v=20261128" defer></script><script src="account.js?v=20261204-settings2" defer></script><script src="account-comfort.js?v=20261128" defer></script><script src="social-login.js?v=20261128-google-only" defer></script><link rel="stylesheet" href="player-builds.css?v=20261126-visibility"/><script src="community-avatars.js" defer></script><script src="social.js?v=20261204-relations" defer></script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1" />
-  <script src="admin-badge.js?v=20261126-staff" defer></script>
+  <script src="admin-badge.js?v=20261204-fast-profile" defer></script>
 <link rel="stylesheet" href="matchup-participation.css?v=3">
 <script src="my-matchup-reports.js?v=1" defer></script>
 </head>
@@ -161,22 +161,14 @@
                   class="profile-configure"
                   type="button"
                   aria-expanded="false"
-                  aria-controls="profile-editor"
+                  aria-controls="profile-editor" aria-label="Настройки профиля" title="Настройки профиля"
                 >
-                  <span aria-hidden="true">⚙</span> Настроить профиль
+                  <span aria-hidden="true">⚙</span>
                 </button>
               </div>
               <div class="profile-hero-bottom">
-                <button
-                  type="button"
-                  id="profile-motion-toggle"
-                  class="profile-motion-toggle"
-                  aria-pressed="false"
-                  hidden
+                <span><b id="profile-favorite-count">0</b> в избранном</span
                 >
-                  Включить анимацию</button
-                ><span><b id="profile-favorite-count">0</b> в избранном</span
-                ><a href="champions.html">Выбрать чемпионов <span aria-hidden="true">↗</span></a>
               </div>
             </div>
             <section
@@ -9521,9 +9513,7 @@
                 </div>
               </form>
               <div class="profile-settings-bottom">
-                <button id="profile-import" class="account-text-button" type="button">
-                  Добавить избранное из браузера</button
-                ><button id="auth-signout" class="account-text-button" type="button">
+                <button id="auth-signout" class="account-text-button" type="button">
                   Выйти из аккаунта ↗
                 </button>
               </div>

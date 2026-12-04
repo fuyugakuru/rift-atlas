@@ -499,8 +499,17 @@
   document.querySelector("#profile-editor")?.append(visibilityPanel);
   const ownFriendTile = el("a", "profile-stat-cell profile-friends-tile");
   ownFriendTile.hidden = true;
-  ownFriendTile.append(el("b", "", "0"), document.createTextNode("Друзья"));
+  ownFriendTile.append(el("b", "", "—"), document.createTextNode("Друзья"));
   document.querySelector("#profile-favorite-count")?.closest("span")?.after(ownFriendTile);
+  const relationTiles={friends:ownFriendTile};
+  for(const [key,label] of [["incoming","Подписчики"],["outgoing","Подписки"]]){
+    const tile=el("a","profile-stat-cell profile-relation-tile");tile.hidden=true;
+    tile.href="account.html?view=friends&tab="+key;tile.append(el("b","","—"),document.createTextNode(label));
+    ownFriendTile.parentElement.append(tile);relationTiles[key]=tile;
+  }
+  const friendshipRequests=new Map();
+  function friendships(key,skip=0){const user=account.user?.id,cacheKey=user+":"+key+":"+skip;if(friendshipRequests.has(cacheKey))return friendshipRequests.get(cacheKey);const job=rpc("my_friendships",{p_section:key,p_offset:skip});friendshipRequests.set(cacheKey,job);job.finally(()=>{if(friendshipRequests.get(cacheKey)===job)friendshipRequests.delete(cacheKey)}).catch(()=>{});return job;}
+  async function loadCounts(){const user=account.user?.id;if(!user)return;await Promise.allSettled(Object.keys(relationTiles).map(async key=>{const data=await friendships(key);if(account.user?.id===user)relationTiles[key].querySelector("b").textContent=String(data.total)}));}
   const tabs = section.querySelector(".social-tabs"),
     status = section.querySelector(".pb-status"),
     list = section.querySelector(".social-list"),
@@ -515,14 +524,14 @@
     offset = 0,
     uid = null,
     fetching = false,
-    settingsLoaded = false;
+    settingsLoaded = false, settingsPending = false;
   const more = button("Ещё", () => loadList());
   more.hidden = true;
   list.after(more);
   for (const [key, label] of [
     ["friends", "Друзья"],
-    ["incoming", "Входящие заявки"],
-    ["outgoing", "Отправленные заявки"],
+    ["incoming", "Подписчики"],
+    ["outgoing", "Подписки"],
   ]) {
     const b = button(label, () => {
       mode = key;
@@ -551,14 +560,9 @@
       .querySelectorAll("button")
       .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
     try {
-      const data = await rpc("my_friendships", { p_section: mode, p_offset: offset });
+      const data = await friendships(mode, offset);
       if (turn !== epoch) return;
-      const friendCount =
-        mode === "friends"
-          ? data.total
-          : (await rpc("my_friendships", { p_section: "friends", p_offset: 0 })).total;
-      if (turn !== epoch) return;
-      ownFriendTile.querySelector("b").textContent = String(friendCount);
+      relationTiles[mode].querySelector("b").textContent = String(data.total);
       for (const p of data.players) {
         const card = el("div", "social-person"),
           actions = el("div", "pb-actions");
@@ -613,11 +617,14 @@
   settingActions.append(save);
   async function refresh() {
     const next = account.user?.id;
-    if (!next || account.loading) return;
+    if (!next) {uid=null;settingsLoaded=false;settingsPending=false;Object.values(relationTiles).forEach(t=>t.hidden=true);epoch++;list.replaceChildren();return;}
     const changed = uid !== next;
     uid = next;
-    loadList(true);
-    if (!changed && settingsLoaded) return;
+    ownFriendTile.href = "account.html?view=friends";
+    Object.values(relationTiles).forEach(t=>t.hidden=false);
+    if(changed){Object.values(relationTiles).forEach(t=>t.querySelector("b").textContent="—");settingsLoaded=false;settingsPending=false;loadList(true);loadCounts();}
+    if (!changed && (settingsLoaded || settingsPending)) return;
+    settingsPending = true;
     settingsLoaded = false;
     save.disabled = true;
     try {
@@ -637,9 +644,11 @@
       save.disabled = false;
     } catch {
       settingsStatus.textContent = "Не удалось загрузить настройки видимости.";
-    }
+    } finally { if(uid===next) settingsPending=false; }
   }
+  window.addEventListener("rift-account-session", refresh);
   window.addEventListener("rift-account-ready", refresh);
+  window.addEventListener("rift-friendships-changed", () => {loadList(true);loadCounts();});
   window.addEventListener("rift-account-favorites", () => {
     if (account.user?.id !== uid || !settingsLoaded) refresh();
   });
