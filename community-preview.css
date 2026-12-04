@@ -55,3 +55,7 @@ body{background:linear-gradient(115deg,#10121ce8,#291b3bd9),url('assets/overview
 @media(prefers-reduced-motion:reduce){.rail nav{transition:none}}
 
 .rail nav .tavern-drawer-brand{display:none}@media(max-width:760px){.rail nav .tavern-drawer-brand{display:flex;align-items:center;gap:10px;font-family:"Segoe UI",Arial,sans-serif;font-size:17px;font-weight:800;letter-spacing:1px;line-height:1.3;padding:0 22px 0 0;margin:0 0 10px;border:0;border-radius:0;background:none;color:var(--text);box-shadow:none;transform:none}.rail nav .tavern-drawer-brand .brand-mark{height:37px;width:32px;font-size:25px}.rail nav .tavern-mobile-caption{margin-top:20px}}
+/* Shared account, presence, notifications and language controls. */
+.community>.tavern-topbar{flex:0 0 auto;height:58px;padding:0 2px;margin:0 0 14px;overflow:visible;position:relative;z-index:110}
+.tavern-topbar>div{gap:14px}.tavern-topbar .notification-panel{z-index:150}
+@media(max-width:760px){.community>.tavern-topbar{height:auto;min-height:44px;margin-bottom:10px;padding-bottom:8px}.tavern-topbar>span{display:none}.tavern-topbar>div{width:100%;justify-content:flex-end;gap:10px}.tavern-topbar .notification-panel{position:fixed;top:111px;right:8px;max-width:calc(100vw - 16px)}.tavern-topbar .site-online{display:inline-flex}}

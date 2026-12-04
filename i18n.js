@@ -165,6 +165,19 @@
       language = next;
       try { localStorage.setItem(key, next); } catch { /* Private browsing */ }
       document.documentElement.lang = next;
+      // Explicit, crawlable language URLs with their own canonical address.
+      if (!document.querySelector('meta[name="robots"][content*="noindex"]')) {
+        const page = location.pathname.endsWith('/index.html') ? location.pathname.slice(0,-10) : location.pathname;
+        const clean = 'https://fuyugakuru.github.io' + page;
+        let canonical=document.querySelector('link[rel="canonical"]');
+        if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.append(canonical)}
+        canonical.href=clean+(next==='en'?'?lang=en':'');
+        for(const [code,href] of [['ru',clean],['en',clean+'?lang=en'],['x-default',clean]]){
+          let link=document.querySelector('link[rel="alternate"][hreflang="'+code+'"]');
+          if(!link){link=document.createElement('link');link.rel='alternate';link.hreflang=code;document.head.append(link)}link.href=href;
+        }
+      }
+
       syncButtons();
       observer.disconnect(); paint(document.body);
       document.title = translated(originalTitle);
