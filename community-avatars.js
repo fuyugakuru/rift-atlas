@@ -1,4 +1,4 @@
-window.RIFT_AUTHOR_AVATARS = {
+window.RIFT_AUTHOR_AVATARS={
   "aurora": "assets/champions/faces/aurora.webp",
   "aurora--aurora-0": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0ffbd912e751c8b4864c2f3d04bcfd8ed53be5e4-1280x720.jpg?accountingTag=WR&w=128&h=128&fit=crop&auto=format",
   "aurora--aurora-1": "assets/skins/faces/aurora-1.webp",
@@ -1176,5 +1176,8 @@ window.RIFT_AUTHOR_AVATARS = {
   "yasuo--yasuo-11": "assets/skins/faces/yasuo-11.webp",
   "yasuo--yasuo-12": "assets/skins/faces/yasuo-12.webp",
   "yasuo--yasuo-13": "assets/skins/faces/yasuo-13.webp",
-  "yasuo--yasuo-14": "assets/skins/faces/yasuo-14.webp"
+  "yasuo--yasuo-14": "assets/skins/faces/yasuo-14.webp",
+  "reksai": "assets/champions/faces/reksai.webp",
+  "reksai-0": "assets/champions/faces/reksai.webp",
+  "reksai-1": "assets/champions/faces/reksai.webp"
 };

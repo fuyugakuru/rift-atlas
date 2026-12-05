@@ -43321,6 +43321,118 @@
           "patch": "7.3f"
         }
       ]
+    },
+    "reksai": {
+      "source": "https://www.wildriftfire.com/guide/reksai",
+      "patch": "7.3g",
+      "builds": [
+        {
+          "id": "297",
+          "label": "Jungle",
+          "items": [
+            {
+              "name": "Gluttonous Greaves",
+              "icon": "assets/builds/items/gluttonous-greaves.png",
+              "sourceIcon": "https://www.wildriftfire.com/images/items/gluttonous-greaves.png"
+            },
+            {
+              "name": "Eclipse",
+              "icon": "assets/builds/items/eclipse.png",
+              "sourceIcon": "https://www.wildriftfire.com/images/items/eclipse.png"
+            },
+            {
+              "name": "Spear of Shojin",
+              "icon": "assets/builds/items/spear-of-shojin.png",
+              "sourceIcon": "https://www.wildriftfire.com/images/items/spear-of-shojin.png"
+            },
+            {
+              "name": "Death's Dance",
+              "icon": "assets/builds/items/deaths-dance.png",
+              "sourceIcon": "https://www.wildriftfire.com/images/items/deaths-dance.png"
+            },
+            {
+              "name": "Sterak's Gage",
+              "icon": "assets/builds/items/steraks-gage.png",
+              "sourceIcon": "https://www.wildriftfire.com/images/items/steraks-gage.png"
+            },
+            {
+              "name": "Overlord's Bloodmail",
+              "icon": "assets/builds/items/overlords-bloodmail.png",
+              "sourceIcon": "https://www.wildriftfire.com/images/items/overlords-bloodmail.png"
+            }
+          ],
+          "starting": [
+            {
+              "name": "Long Sword",
+              "icon": "assets/builds/items/long-sword.png",
+              "sourceIcon": "https://www.wildriftfire.com/images/items/long-sword.png"
+            }
+          ],
+          "core": [
+            {
+              "name": "Eclipse",
+              "icon": "assets/builds/items/eclipse.png",
+              "sourceIcon": "https://www.wildriftfire.com/images/items/eclipse.png"
+            },
+            {
+              "name": "Spear of Shojin",
+              "icon": "assets/builds/items/spear-of-shojin.png",
+              "sourceIcon": "https://www.wildriftfire.com/images/items/spear-of-shojin.png"
+            },
+            {
+              "name": "Death's Dance",
+              "icon": "assets/builds/items/deaths-dance.png",
+              "sourceIcon": "https://www.wildriftfire.com/images/items/deaths-dance.png"
+            }
+          ],
+          "boots": [
+            {
+              "name": "Gluttonous Greaves",
+              "icon": "assets/builds/items/gluttonous-greaves.png",
+              "sourceIcon": "https://www.wildriftfire.com/images/items/gluttonous-greaves.png"
+            }
+          ],
+          "runes": [
+            {
+              "name": "Conqueror",
+              "icon": "assets/builds/runes/conqueror.png",
+              "sourceIcon": "https://www.wildriftfire.com/images/runes/conqueror.png"
+            },
+            {
+              "name": "Sudden Impact",
+              "icon": "assets/builds/runes/sudden-impact.png",
+              "sourceIcon": "https://www.wildriftfire.com/images/runes/sudden-impact.png"
+            },
+            {
+              "name": "Chain Assault",
+              "icon": "assets/builds/runes/chain-assault.png",
+              "sourceIcon": "https://www.wildriftfire.com/images/runes/chain-assault.png"
+            },
+            {
+              "name": "Eyeball Collector",
+              "icon": "assets/builds/runes/eyeball-collector.png",
+              "sourceIcon": "https://www.wildriftfire.com/images/runes/eyeball-collector.png"
+            },
+            {
+              "name": "Absolute Focus",
+              "icon": "assets/builds/runes/absolute-focus.png",
+              "sourceIcon": "https://www.wildriftfire.com/images/runes/absolute-focus.png"
+            }
+          ],
+          "spells": [
+            {
+              "name": "Flash",
+              "icon": "assets/builds/summoners/flash.png",
+              "sourceIcon": "https://www.wildriftfire.com/images/summoners/flash.png"
+            },
+            {
+              "name": "Smite",
+              "icon": "assets/builds/summoners/smite.png",
+              "sourceIcon": "https://www.wildriftfire.com/images/summoners/smite.png"
+            }
+          ]
+        }
+      ]
     }
   }
 }

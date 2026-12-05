@@ -15601,6 +15601,32 @@
         "rarity": "standard",
         "exclusive": false
       }
+    ],
+    "reksai": [
+      {
+        "id": "reksai-0",
+        "name": "РЕК'САЙ · базовый образ",
+        "officialName": "РЕК'САЙ, ХОЗЯЙКА НЕДР БЕЗДНЫ",
+        "englishName": "REK'SAI, THE VOID BURROWER",
+        "championEnglish": "REK'SAI",
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b02fcde4e205e37d88b9c60b699e0ce519837c80-1280x720.jpg?accountingTag=WR",
+        "video": null,
+        "videoSource": null,
+        "rarity": "base",
+        "exclusive": false
+      },
+      {
+        "id": "reksai-1",
+        "name": "ДУХ ЛЕСА РЕК'САЙ",
+        "officialName": "ДУХ ЛЕСА РЕК'САЙ",
+        "englishName": "ELDERWOOD REK'SAI",
+        "championEnglish": "REK'SAI",
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/93a8e0210c0bb78eb15068b97d32dc9247096623-1280x720.jpg?accountingTag=WR",
+        "video": null,
+        "videoSource": null,
+        "rarity": "unknown",
+        "exclusive": false
+      }
     ]
   },
   "sources": [

@@ -1078,6 +1078,17 @@
     "hasGuide": false
   },
   {
+    "id": "reksai",
+    "name": "РЕК'САЙ",
+    "url": "https://wildrift.leagueoflegends.com/ru-ru/champions/reksai/",
+    "subtitle": "Хозяйка недр Бездны",
+    "role": "ВОИН · ТАНК",
+    "difficulty": "Низкая",
+    "image": "assets/champions/reksai-portrait.jpg",
+    "hero": "assets/champions/reksai-hero.jpg",
+    "hasGuide": true
+  },
+  {
     "id": "rell",
     "name": "РЕЛЛ",
     "url": "https://wildrift.leagueoflegends.com/ru-ru/champions/rell/",

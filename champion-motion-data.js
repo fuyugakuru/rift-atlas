@@ -141,5 +141,6 @@ window.RIFT_CHAMPION_MOTION={
   "ashe": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/5f3e6f6db5dd0ff6c92723f12e3e2c81067ee9ce.mp4?accountingTag=WR",
   "yuumi": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/6bba45f42887990463bfd86b6303063ec4f568f5.mp4?accountingTag=WR",
   "yunara": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/562a3dea0ca992e694182ba117fd4695c4c3b6f8.mp4?accountingTag=WR",
-  "yasuo": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/6ccea463778b4fc15e9c3c0edb906cf4bb6a5700.mp4?accountingTag=WR"
+  "yasuo": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/6ccea463778b4fc15e9c3c0edb906cf4bb6a5700.mp4?accountingTag=WR",
+  "reksai": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/2033981b1c6b23ce8b6efd652f752ac5e206e172.mp4?accountingTag=WR"
 };

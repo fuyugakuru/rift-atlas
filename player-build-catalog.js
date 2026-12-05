@@ -1,5 +1,4 @@
-// Shared item, spell and rune catalogue.
-window.RIFT_BUILD_CATALOG = {
+window.RIFT_BUILD_CATALOG={
   "patch": "7.3f",
   "champions": {
     "aurora": {
@@ -966,6 +965,12 @@ window.RIFT_BUILD_CATALOG = {
       "lanes": [
         "mid",
         "baron"
+      ]
+    },
+    "reksai": {
+      "name": "РЕК'САЙ",
+      "lanes": [
+        "jungle"
       ]
     }
   },

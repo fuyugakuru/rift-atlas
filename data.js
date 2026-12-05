@@ -1,4 +1,4 @@
-window.RIFT_DATA = {
+window.RIFT_DATA={
   "checked": "2026-11-08",
   "champions": [
     {
@@ -1292,6 +1292,17 @@ window.RIFT_DATA = {
       "hasGuide": false
     },
     {
+      "id": "reksai",
+      "name": "РЕК'САЙ",
+      "url": "https://wildrift.leagueoflegends.com/ru-ru/champions/reksai/",
+      "subtitle": "Хозяйка недр Бездны",
+      "role": "ВОИН · ТАНК",
+      "difficulty": "Низкая",
+      "image": "assets/champions/reksai-portrait.jpg",
+      "hero": "assets/champions/reksai-hero.jpg",
+      "hasGuide": true
+    },
+    {
       "id": "rell",
       "name": "РЕЛЛ",
       "url": "https://wildrift.leagueoflegends.com/ru-ru/champions/rell/",
@@ -1861,5 +1872,5 @@ window.RIFT_DATA = {
       "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/"
     }
   ],
-  "catalogChecked": "2026-11-09"
+  "catalogChecked": "2026-12-05"
 };
