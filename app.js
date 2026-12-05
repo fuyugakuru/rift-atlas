@@ -1,3 +1,4 @@
+const riftChampionDataVersion = encodeURIComponent(new URL(document.currentScript?.src || location.href).searchParams.get('v') || '20261205-champions');
 // Shared personal appearance and Tavern navigation.
 (()=>{const load=()=>{if(document.querySelector('script[src^="chat-backgrounds.js"]'))return;const css=document.createElement('link');css.rel='stylesheet';css.href='chat-backgrounds.css?v=20261204-nav3';document.head.append(css);const js=document.createElement('script');js.src='chat-backgrounds.js?v=20261204-settings2';document.head.append(js)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load,{once:true});else load()})();
 const buildSkillsReady=window.RiftBuildSkills?Promise.resolve():new Promise((resolve,reject)=>{const css=document.createElement('link');css.rel='stylesheet';css.href='build-skill-order.css?v=20261128';document.head.append(css);const script=document.createElement('script');script.src='build-skill-order.js?v=20261128';script.onload=resolve;script.onerror=reject;document.head.append(script);});
@@ -30,7 +31,7 @@ if (document.querySelector('.character-profile')) {
 // Shared animated cover, without rewriting the individual champion pages.
 if(document.querySelector('.character-profile .character-photo')){
  const css=document.createElement('link');css.rel='stylesheet';css.href='champion-motion.css?v=20261128-immersive-all';document.head.append(css);
- const manifest=document.createElement('script');manifest.src='champion-motion-data.js?v=20261128';manifest.onload=()=>{const script=document.createElement('script');script.src='champion-motion.js?v=20261128-immersive-all';document.head.append(script);};document.head.append(manifest);
+ const manifest=document.createElement('script');manifest.src='champion-motion-data.js?v='+riftChampionDataVersion;manifest.onload=()=>{const script=document.createElement('script');script.src='champion-motion.js?v=20261128-immersive-all';document.head.append(script);};document.head.append(manifest);
 }
 
 // Analytics is sent only from the public site, never from local previews.
@@ -399,7 +400,7 @@ document.querySelectorAll('.champion-builds').forEach(section=>{
 })();
 
 // Подключает порядок прокачки на страницах чемпионов.
-if(document.querySelector('.champion-builds')){const script=document.createElement('script');script.src='skill-orders.js';document.body.append(script);}
+if(document.querySelector('.champion-builds')){const script=document.createElement('script');script.src='skill-orders.js?v='+riftChampionDataVersion;document.body.append(script);}
 
 // Матчапы имеют свои вкладки линий; синхронизируются со сборкой, если линия подтверждена.
 document.querySelectorAll('.champion-matchups').forEach(section=>{
@@ -433,7 +434,7 @@ function loadPlayerBuilds(){
  const isProfile=!!document.querySelector('#account-member');
  if(!document.querySelector('.champion-builds')&&!isProfile)return;
  const css=document.createElement('link');css.rel='stylesheet';css.href='player-builds.css';document.head.append(css);
- const catalog=document.createElement('script');catalog.src='player-build-catalog.js';catalog.async=false;
+ const catalog=document.createElement('script');catalog.src='player-build-catalog.js?v='+riftChampionDataVersion;catalog.async=false;
  const editor=document.createElement('script');editor.src=isProfile?'profile-builds.js?v=20261128-skills':'player-builds.js?v=20261129-retention';editor.async=false;
  if(!isProfile){const runeStyle=document.createElement('link');runeStyle.rel='stylesheet';runeStyle.href='rune-picker.css?v=20261127';document.head.append(runeStyle);for(const src of ['runes-data.js?v=20261127','rune-picker.js?v=20261127']){const runeScript=document.createElement('script');runeScript.src=src;runeScript.async=false;document.body.append(runeScript);}}
  document.body.append(catalog,editor);
