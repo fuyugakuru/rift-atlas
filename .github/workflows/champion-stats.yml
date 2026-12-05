@@ -45,6 +45,7 @@ jobs:
           public_version=$(git rev-parse --short HEAD)
           sed -i -E "s/src=\"app.js([?][^\"]*)?\"/src=\"app.js?v=$public_version\"/g" "$RUNNER_TEMP/website/"*.html
           sed -i -E "s/src=\"account.js([?][^\"]*)?\"/src=\"account.js?v=$public_version\"/g" "$RUNNER_TEMP/website/"*.html
+          node tools/prepare-search.cjs "$RUNNER_TEMP/website"
           touch "$RUNNER_TEMP/website/.nojekyll"
       - uses: actions/upload-pages-artifact@v4
         with:
