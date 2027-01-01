@@ -158,7 +158,7 @@
           </div>
         </div>
         <p class="muted" id="search-count" role="status"></p>
-        <div class="champ-grid full-catalog" id="champion-cards"><article class="champ-card" data-champion="reksai" data-name="РЕК&#39;САЙ" data-lanes="jungle" data-roles="fighter tank"><a href="reksai.html" aria-label="Открыть страницу РЕК&#39;САЙ"><img src="assets/champions/reksai-portrait.jpg" alt="РЕК&#39;САЙ" loading="lazy"><div class="champ-gradient"></div><div class="champ-caption"><small>Хозяйка недр Бездны</small><h3>РЕК&#39;САЙ</h3><span>Открыть страницу ↗</span></div></a><button class="favorite" data-favorite="reksai" aria-label="Добавить РЕК&#39;САЙ в избранное" aria-pressed="false">☆</button></article>
+        <div class="champ-grid full-catalog" id="champion-cards">
           <article
             class="champ-card"
             data-champion="aurora"
@@ -4767,6 +4767,56 @@
           </article>
           <article
             class="champ-card"
+            data-champion="reksai"
+            data-name="РЕК&#39;САЙ"
+            data-lanes="jungle"
+            data-roles="fighter tank"
+            data-guide="false"
+            style="--accent:#bba1ef"
+          >
+            <a href="reksai.html" aria-label="Открыть страницу РЕК&#39;САЙ"
+              ><img
+                src="assets/champions/reksai-portrait.jpg"
+                alt="РЕК&#39;САЙ"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="champ-gradient"></div>
+              <span class="champ-role"
+                ><span class="role-list"
+                  ><span class="role-token"
+                    ><span
+                      class="role-symbol"
+                      style="--role-image:url('assets/roles/fighter.svg')"
+                      aria-hidden="true"
+                    ></span
+                    ><span>Воин</span></span
+                  ><span class="role-token"
+                    ><span
+                      class="role-symbol"
+                      style="--role-image:url('assets/roles/tank.svg')"
+                      aria-hidden="true"
+                    ></span
+                    ><span>Танк</span></span
+                  ></span
+                ></span
+              >
+              <div class="champ-caption">
+                <small>Хозяйка недр Бездны</small>
+                <h3>РЕК&#39;САЙ</h3>
+                <span>Открыть страницу <b>↗</b></span>
+              </div></a
+            ><button
+              class="favorite"
+              data-favorite="reksai"
+              aria-label="Добавить РЕК&#39;САЙ в избранное"
+              aria-pressed="false"
+            >
+              ☆
+            </button>
+          </article>
+          <article
+            class="champ-card"
             data-champion="rell"
             data-name="РЕЛЛ"
             data-lanes="support"
@@ -6918,6 +6968,26 @@
             </button>
           </article>
         </div>
+        <script>
+          (() => {
+            const grid = document.getElementById('champion-cards');
+            function sortChampions() {
+              const language = document.documentElement.lang === 'en' ? 'en' : 'ru';
+              const collator = new Intl.Collator(language, { sensitivity: 'base', ignorePunctuation: true });
+              const cards = Array.from(grid.children, node => {
+                const title = node.querySelector('h3')?.textContent.trim() || node.dataset.name;
+                const name = language === 'en' && /[а-яё]/i.test(title) ? node.dataset.champion : title;
+                return { node, name };
+              });
+              cards.sort((a, b) => collator.compare(a.name, b.name));
+              cards.forEach(({ node }, index) => {
+                if (grid.children[index] !== node) grid.insertBefore(node, grid.children[index]);
+              });
+            }
+            sortChampions();
+            window.addEventListener('rift-language-change', sortChampions);
+          })();
+        </script>
         <p id="empty" class="empty" hidden>Чемпионы не найдены. Измените имя или фильтр.</p>
       </main>
       <footer>
