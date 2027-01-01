@@ -88,7 +88,10 @@
   const body=el('div');body.className='balance-review-body';
   const source=el('a','Официальное описание ↗');source.href=release.source;source.target='_blank';source.rel='noopener noreferrer';body.append(source);
   const list=el('ul');for(const c of changes)list.append(el('li',labels.texts?.[c.text]||c.text));body.append(list);
-  if(completed(changes)){const applied=changes.every(c=>appliedChanges.has(c.id));badge.textContent=applied?'Обновлено':'Принято к сведению';badge.dataset.final='true';badge.dataset.status='published';body.append(el('p',applied?'✓ Изменения опубликованы.':'✓ Проверено без изменения описаний навыков.'));details.append(body);return details;}
+  const resolved=completed(changes);
+  const existing=matched.find(t=>contextMatches(t,row,release)&&current.get(t.key)?.patch===release.patch);
+  const canCorrect=resolved&&row.mode==='classic'&&row.kind==='champion'&&existing&&existing.index!=='base'&&changes.every(c=>appliedChanges.has(c.id));
+  if(resolved){const applied=changes.every(c=>appliedChanges.has(c.id));badge.textContent=applied?'Обновлено':'Принято к сведению';badge.dataset.final='true';badge.dataset.status='published';body.append(el('p',applied?'✓ Изменения опубликованы.':'✓ Проверено без изменения описаний навыков.'));if(!canCorrect){details.append(body);return details;}}
   const acknowledge=el('button','ОК, принять к сведению'),ackMessage=el('p');acknowledge.type='button';acknowledge.className='balance-acknowledge';
   acknowledge.onclick=async()=>{if(publishing)return;acknowledge.disabled=true;try{await rpc('balance_acknowledge',{p_event:await digest(groupId(changes)+'|ack'),p_changes:changes});await refresh();}catch{ackMessage.textContent='Не удалось сохранить отметку. Проверь подключение и SQL 030.';acknowledge.disabled=false;}};
   if(changes.some(c=>!c.before||!c.after)){body.append(el('p','Эта правка касается игровой механики. Можно принять её к сведению без записи в описание умения.'),acknowledge,ackMessage);details.append(body);return details;}
@@ -97,11 +100,19 @@
   let initial=choices.find(t=>contextMatches(t,row,release))||((row.kind!=='champion'||choices.length===1)?choices[0]:null);
   const placeholder=el('option','Выбери точное умение или запись');placeholder.value='';select.append(placeholder);
   for(const t of choices){const translatedContext=Object.entries(labels.contexts||{}).find(([key])=>normalize(key)===normalize(t.context))?.[1];const option=el('option',t.name+(t.context?' · '+(translatedContext||t.contextName||t.context):''));option.value=t.key;select.append(option);}
-  if(!choices.length)body.append(el('p','Точная запись в каталоге не найдена. Это изменение требует добавления соответствующего поля; автоматически публиковать его нельзя.'));
+  if(!choices.length){body.append(el('p','Записи нет в каталоге. Если данные уже верны на сайте, можно отметить проверку без изменения описаний.'),acknowledge,ackMessage);details.append(body);return details;}
+  if(canCorrect){initial=existing;select.disabled=true;}
   body.append(select);const editor=el('div');body.append(editor);
   async function render(){
    editor.replaceChildren();const target=choices.find(t=>t.key===select.value);if(!target)return;
-   const base=baseline(target),proposal=propose(base,changes),event=await digest(changes.map(c=>c.id).join('|')+'|'+target.key);
+   const previous=current.get(target.key),revision=previous?.revision??null;
+   const savedIndex=releases.findIndex(r=>r.patch===previous?.patch);
+   if(savedIndex>=0&&savedIndex<releases.indexOf(release)){
+    editor.append(el('p','Уже опубликован более новый патч '+previous.patch+'. Сверь все параметры в новой записи перед подтверждением старой.'),acknowledge,ackMessage);
+    return;
+   }
+   const base=baseline(target),proposal=canCorrect?{value:{...base},unresolved:[]}:propose(base,changes);
+   const event=await digest(groupId(changes)+'|'+target.key+(canCorrect?'|revision:'+revision:''));
    if(target.index==='base'){
     const labels={'Base Attack Damage':'Базовая сила атаки','Base Health':'Базовое здоровье','Health Growth':'Здоровье за уровень','Armor':'Броня','Base Armor':'Базовая броня','Magic Resist':'Сопротивление магии','Attack Speed':'Скорость атаки','Movement Speed':'Скорость передвижения'};
     const updated=changes.map(c=>c.after?(labels[c.field]||c.field)+': '+c.after:c.text).join('\n');
@@ -110,16 +121,15 @@
    }
    if(select.value!==target.key)return;
    if(history.has(event)){badge.textContent='Обновлено';badge.dataset.final='true';badge.dataset.status='published';editor.append(el('p','✓ Это изменение уже опубликовано.'));return;}
-   const previous=current.get(target.key),revision=previous?.revision??null;
    const old=el('details'),oldTitle=el('summary','Сейчас на сайте'),pre=el('pre',Object.entries(base).map(([k,v])=>fields[k]+':\n'+v).join('\n\n'));old.append(oldTitle,pre);editor.append(old);
    if(proposal.unresolved.length)editor.append(el('p','Нужна проверка: '+proposal.unresolved.length+' изменений не удалось однозначно подставить. Исправь полный текст ниже перед публикацией.'));
-   const inputs={};for(const field of Object.keys(base)){const label=el('label',fields[field]),input=el('textarea');input.value=proposal.value[field];input.rows=field==='description'?10:2;input.maxLength=field==='description'?20000:500;inputs[field]=input;label.append(input);editor.append(label);}
+   const inputs={};for(const field of Object.keys(base)){const label=el('label',fields[field]),input=el('textarea');input.value=proposal.value[field]??'';input.rows=field==='description'?10:2;input.maxLength=field==='description'?20000:500;inputs[field]=input;label.append(input);editor.append(label);}
    const checkLabel=el('label'),check=el('input');check.type='checkbox';checkLabel.className='balance-review-check';checkLabel.append(check,document.createTextNode('Проверил значения, полное описание и режим игры'));editor.append(checkLabel);
    let confirmedValue=null;
    const publish=el('button','Опубликовать изменение'),message=el('p');publish.type='button';publish.disabled=true;
    const resetConfirmation=()=>{confirmedValue=null;publish.textContent='Опубликовать изменение';message.textContent='';};
    function clearDraft(){const id=groupId(changes);selectedGroups.delete(id);readyGroups.delete(id);readyBatch=readyBatch.filter(entry=>groupId(entry.changes)!==id);updateSelection();}
-   check.onchange=()=>{publish.disabled=!check.checked;resetConfirmation();if(!check.checked){clearDraft();return;}const value=Object.fromEntries(Object.entries(inputs).map(([k,n])=>[k,n.value.trim()]));if(release===releases[0]&&value.description&&JSON.stringify(value)!==JSON.stringify(base)&&!readyBatch.some(entry=>entry.target.key===target.key&&groupId(entry.changes)!==groupId(changes))){const entry={target,base,value,event,changes,release,revision};clearDraft();readyBatch.push(entry);readyGroups.set(groupId(changes),entry);updateSelection();}};
+   check.onchange=()=>{publish.disabled=!check.checked;resetConfirmation();if(!check.checked){clearDraft();return;}const value=Object.fromEntries(Object.entries(inputs).map(([k,n])=>[k,n.value.trim()]));if(!canCorrect&&release===releases[0]&&value.description&&JSON.stringify(value)!==JSON.stringify(base)&&!readyBatch.some(entry=>entry.target.key===target.key&&groupId(entry.changes)!==groupId(changes))){const entry={target,base,value,event,changes,release,revision};clearDraft();readyBatch.push(entry);readyGroups.set(groupId(changes),entry);updateSelection();}};
    for(const input of Object.values(inputs))input.addEventListener('input',()=>{check.checked=false;publish.disabled=true;resetConfirmation();clearDraft();});
    editor.append(publish,message);
    publish.onclick=async()=>{
@@ -132,7 +142,14 @@
     catch(error){publishing=false;updateSelection();message.textContent='Не удалось опубликовать: '+(error.message||'ошибка подключения')+'. Если данные изменил другой администратор, обнови список.';publish.disabled=false;}
    };
   }
-  select.onchange=render;if(initial)select.value=initial.key;render();details.append(body);return details;
+  select.onchange=render;if(initial)select.value=initial.key;
+  if(canCorrect){
+   select.hidden=true;
+   const reopen=el('button','Исправить опубликованные значения');reopen.type='button';
+   reopen.onclick=()=>{reopen.hidden=true;select.hidden=false;render();};
+   body.append(reopen);
+  }else render();
+  details.append(body);return details;
  }
  async function refresh(){
   if(publishing)return;
